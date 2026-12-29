@@ -30,7 +30,6 @@
       min-height: 100vh;
     }
 
-    /* Lock body scrolling while locked */
     body.locked {
       overflow: hidden;
       height: 100vh;
@@ -213,6 +212,29 @@
       color: var(--text-main);
       font-size: 1.02rem;
       margin-bottom: 20px;
+    }
+
+    /* Floating music toggle */
+    .music-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      background: rgba(26, 13, 36, 0.9);
+      color: var(--gold);
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: none;
+    }
+
+    .music-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     #fireworksCanvas {
@@ -499,7 +521,7 @@
           placeholder="••••"
           autocomplete="off"
         />
-        <button class="unlock-btn" onclick="checkPin()">Unlock My Heart 💌</button>
+        <button type="button" class="unlock-btn" id="unlockBtn">Unlock My Heart 💌</button>
         <div class="error-msg" id="errorMsg"></div>
         <div class="attempts-info" id="attemptsInfo">Attempts left: 3 / 3</div>
       </div>
@@ -510,7 +532,7 @@
           3 chance aapya to pan password na aavdyo… aaj prove thai gayu ke
           <strong>tu mane love nathi karti, Bhavu!</strong> 😭
         </p>
-        <button class="unlock-btn" onclick="resetLock()">Chal Ek Fari Chance Aapu 🙄</button>
+        <button type="button" class="unlock-btn" id="resetBtn">Chal Ek Fari Chance Aapu 🙄</button>
       </div>
     </div>
   </div>
@@ -523,9 +545,13 @@
       <p id="popupText">
         Aww mari Valudi! Ek j jhatka ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! 💖
       </p>
-      <button class="unlock-btn" onclick="enterWebsite()">Chal Andar Aav, Bhavu ✨</button>
+      <button type="button" class="unlock-btn" id="enterBtn">Chal Andar Aav, Bhavu ✨</button>
     </div>
   </div>
+
+  <!-- Background Song (put song.mp3 in same folder) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+  <button type="button" class="music-btn" id="musicBtn">🎵 Song On</button>
 
   <canvas id="fireworksCanvas"></canvas>
   <div class="floating-hearts" id="floatingHearts"></div>
@@ -629,7 +655,7 @@
     <section class="reveal">
       <h2 class="section-title">dil thi aek sayrii tara mate</h2>
       <div class="letter-box">
-        <button class="open-btn" onclick="toggleLetter()">click💌</button>
+        <button type="button" class="open-btn" id="letterBtn">click💌</button>
         <div class="letter" id="loveLetter">
           <p>Happy New Year 2027, mari Bhavu!</p><br/>
           <p>
@@ -658,48 +684,37 @@
   </main>
 
   <script>
-    // Password Lock Logic
-    const SECRET_PIN = "0429";
-    const MAX_ATTEMPTS = 3;
-    let attemptsLeft = MAX_ATTEMPTS;
+    // Fireworks (declared FIRST so checkPin can safely call spawnBurst)
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
 
-    const pinInput = document.getElementById("pinInput");
-    const errorMsg = document.getElementById("errorMsg");
-    const attemptsInfo = document.getElementById("attemptsInfo");
-    const lockCard = document.getElementById("lockCard");
-    const pinForm = document.getElementById("pinForm");
-    const failBox = document.getElementById("failBox");
-    const lovePopup = document.getElementById("lovePopup");
-    const popupTitle = document.getElementById("popupTitle");
-    const popupText = document.getElementById("popupText");
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
 
-    pinInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") checkPin();
-    });
-
-    function checkPin() {
-      const val = pinInput.value.trim();
-      if (val.length !== 4) {
-        errorMsg.textContent = "4 digit no password to nakh, Bhavu! 😉";
-        shakeCard();
-        return;
+    function spawnBurst(x, y) {
+      const colors = ["#ff7aa2", "#ffd180", "#ffe3ec", "#c792ea", "#80cbc4"];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36;
+        const speed = 1.5 + Math.random() * 3.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 2 + Math.random() * 2.5
+        });
       }
+    }
 
-      if (val === SECRET_PIN) {
-        if (attemptsLeft === MAX_ATTEMPTS) {
-          popupTitle.textContent = "1st Try Ma J Pass! 💖";
-          popupText.textContent =
-            "Aww mari Valudi! Ek j try ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! Love youuu Diku! ❤️";
-        } else {
-          popupTitle.textContent = "Finally Yaad Aavi Gayu! 🥰";
-          popupText.textContent =
-            "Chalo barobar password nakhine pass to thai gai! Chal have andar aav, tari surprise wait kare chhe ❤️";
-        }
-        lovePopup.classList.add("show");
-        spawnBurst(canvas.width / 2, canvas.height / 3);
-      } else {
-        attemptsLeft--;
-        pinInput.value = "";
-        shakeCard();
+    setInterval(() => {
+      spawnBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.55);
+    }, 1100);
 
-        if (attemptsLeft > 0) {
+    function animate() {
+      ctx.clearRect(0, 0, can
