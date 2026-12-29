@@ -214,21 +214,21 @@
       margin-bottom: 20px;
     }
 
-    /* Floating music toggle */
     .music-btn {
       position: fixed;
       right: 16px;
       bottom: 16px;
       z-index: 900;
-      background: rgba(26, 13, 36, 0.9);
+      background: rgba(26, 13, 36, 0.92);
       color: var(--gold);
       border: 1px solid var(--border-glow);
       border-radius: 999px;
-      padding: 10px 14px;
+      padding: 10px 15px;
       font-size: 0.92rem;
       cursor: pointer;
       backdrop-filter: blur(8px);
       display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
     .music-btn.show {
@@ -367,20 +367,20 @@
       margin-bottom: 24px;
     }
 
-    .timeline, .reasons-grid {
+    .timeline {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
 
-    .tl-card, .reason-card {
+    .tl-card {
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 182, 193, 0.22);
       border-radius: 18px;
       padding: 18px;
     }
 
-    .tl-card h3, .reason-card h3 {
+    .tl-card h3 {
       color: var(--rose);
       font-size: 1.06rem;
       margin-bottom: 6px;
@@ -511,20 +511,21 @@
       <h2>Secret Love Lock</h2>
       <p id="lockSubtitle">Mari Bhavu, andar aava mate aapdo 4-digit secret password nakh…</p>
 
-      <div id="pinForm">
+      <form id="pinForm" onsubmit="return handlePinSubmit(event);">
         <input
           type="password"
           inputmode="numeric"
+          pattern="[0-9]*"
           maxlength="4"
           class="pin-input"
           id="pinInput"
           placeholder="••••"
           autocomplete="off"
         />
-        <button type="button" class="unlock-btn" id="unlockBtn">Unlock My Heart 💌</button>
+        <button type="submit" class="unlock-btn" id="unlockBtn">Unlock My Heart 💌</button>
         <div class="error-msg" id="errorMsg"></div>
         <div class="attempts-info" id="attemptsInfo">Attempts left: 3 / 3</div>
-      </div>
+      </form>
 
       <div class="fail-box" id="failBox">
         <h3>Proved! 😤💔</h3>
@@ -532,7 +533,7 @@
           3 chance aapya to pan password na aavdyo… aaj prove thai gayu ke
           <strong>tu mane love nathi karti, Bhavu!</strong> 😭
         </p>
-        <button type="button" class="unlock-btn" id="resetBtn">Chal Ek Fari Chance Aapu 🙄</button>
+        <button type="button" class="unlock-btn" id="resetBtn" onclick="resetLock()">Chal Ek Fari Chance Aapu 🙄</button>
       </div>
     </div>
   </div>
@@ -545,13 +546,13 @@
       <p id="popupText">
         Aww mari Valudi! Ek j jhatka ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! 💖
       </p>
-      <button type="button" class="unlock-btn" id="enterBtn">Chal Andar Aav, Bhavu ✨</button>
+      <button type="button" class="unlock-btn" id="enterBtn" onclick="enterWebsite()">Chal Andar Aav, Bhavu ✨</button>
     </div>
   </div>
 
-  <!-- Background Song (put song.mp3 in same folder) -->
+  <!-- Background Song (put song.mp3 in the same folder as index.html) -->
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
-  <button type="button" class="music-btn" id="musicBtn">🎵 Song On</button>
+  <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊 Song On</button>
 
   <canvas id="fireworksCanvas"></canvas>
   <div class="floating-hearts" id="floatingHearts"></div>
@@ -561,14 +562,14 @@
       <div class="badge">12:00 AM • Welcome 2027</div>
       <h1>Happy New Year 2027, Bhavuu!</h1>
       <p>
-        Sauthi Pela farithi.. Happy new year mari vali bhavuuu , 
+        Sauthi Pela farithi.. Happy new year mari vali bhavuuu ,
         2026 puru thyu.. 2026 Aapda mate kaik to special htuu ,
-        chal hve jaldii niche scroll aagal pan joo...💗   
+        chal hve jaldii niche scroll aagal pan joo...💗
       </p>
 
       <div class="cover-wrap">
         <img src="image4.jpeg" alt="Bhavu and me cover photo" />
-        <div class="cover-caption"> Tumhara chehra chand sa hai aur ankhen jaise koi noor .!!<br/>
+        <div class="cover-caption">Tumhara chehra chand sa hai aur ankhen jaise koi noor .!!<br/>
           Tumhari tareef hum kya hi kare , tumhare aage to fika hai kohinoor.!!!❤️</div>
       </div>
     </header>
@@ -590,7 +591,7 @@
         <div class="tl-card">
           <h3>Future Plan</h3>
           <p>Jem Dikudaa sathe hta , aem j hamesha sathe resu , kai pn problem aave life ma sathe mali ne handle kari lesuu
-          , tuu khali yar mara mate aek maru attachment nathi.. tuu j habit chhu , tuu j maru comfort chhu and tuu j mari life chhu </p>
+          , tuu khali yar mara mate aek maru attachment nathi.. tuu j habit chhu , tuu j maru comfort chhu and tuu j mari life chhu</p>
         </div>
       </div>
     </section>
@@ -598,15 +599,15 @@
     <section class="reveal">
       <h2 class="section-title">Mari Nakhrali &amp; Vahalii Bhavuu</h2>
       <div class="gallery-grid">
-         <div class="media-card">
+        <div class="media-card">
           <video src="vid2.mp4" autoplay muted loop playsinline></video>
           <div class="media-caption">Nakhra to aamare khute j naii 🤣</div>
         </div>
         <div class="media-card">
           <img src="image3.jpeg" alt="Memory 1" />
-          <div class="media-caption">Gal to gyaa aaj maraa 100% </div>
+          <div class="media-caption">Gal to gyaa aaj maraa 100%</div>
         </div>
-         <div class="media-card">
+        <div class="media-card">
           <video src="vid4.mp4" autoplay muted loop playsinline></video>
           <div class="media-caption">ayy hyyy meriii bhavuu 👸🏻</div>
         </div>
@@ -614,7 +615,7 @@
           <img src="image1.jpeg" alt="Memory 2" />
           <div class="media-caption">ohh hoo gal par maruu namee 🫠</div>
         </div>
-         <div class="media-card">
+        <div class="media-card">
           <video src="vid3.mp4" autoplay muted loop playsinline></video>
           <div class="media-caption">modha to aeva innocent banavsee ne</div>
         </div>
@@ -632,7 +633,7 @@
         </div>
       </div>
     </section>
-    
+
     <section class="reveal">
       <h2 class="section-title">2027 Na Promises</h2>
       <p class="section-sub">click karis ne aeni par aetle promise aapyu thse</p>
@@ -655,7 +656,7 @@
     <section class="reveal">
       <h2 class="section-title">dil thi aek sayrii tara mate</h2>
       <div class="letter-box">
-        <button type="button" class="open-btn" id="letterBtn">click💌</button>
+        <button type="button" class="open-btn" id="letterBtn" onclick="toggleLetter()">click💌</button>
         <div class="letter" id="loveLetter">
           <p>Happy New Year 2027, mari Bhavu!</p><br/>
           <p>
@@ -679,42 +680,234 @@
     </div>
 
     <footer>
-      <b>I Love youuu Marii Valudiii ❤️🌹</b>
+      <b>Made with ❣️ specially for mariiii valiii-valiii and dayiii-dayiii VALUDIIII</b>
     </footer>
   </main>
 
   <script>
-    // Fireworks (declared FIRST so checkPin can safely call spawnBurst)
-    const canvas = document.getElementById("fireworksCanvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
+    const SECRET_PIN = "0429";
+    const MAX_ATTEMPTS = 3;
+    let attemptsLeft = MAX_ATTEMPTS;
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function spawnBurst(x, y) {
-      const colors = ["#ff7aa2", "#ffd180", "#ffe3ec", "#c792ea", "#80cbc4"];
-      for (let i = 0; i < 36; i++) {
-        const angle = (Math.PI * 2 * i) / 36;
-        const speed = 1.5 + Math.random() * 3.8;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 2 + Math.random() * 2.5
+    function startMusic() {
+      try {
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        if (!bgMusic) return;
+        bgMusic.volume = 0.65;
+        bgMusic.play().then(() => {
+          if (musicBtn) musicBtn.textContent = "🔊 Song On";
+        }).catch(() => {
+          if (musicBtn) musicBtn.textContent = "🎵 Play Song";
         });
+      } catch (_) {}
+    }
+
+    function toggleMusic() {
+      const bgMusic = document.getElementById("bgMusic");
+      const musicBtn = document.getElementById("musicBtn");
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        startMusic();
+      } else {
+        bgMusic.pause();
+        if (musicBtn) musicBtn.textContent = "🔇 Muted";
       }
     }
 
-    setInterval(() => {
-      spawnBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.55);
-    }, 1100);
+    function shakeCard() {
+      const lockCard = document.getElementById("lockCard");
+      if (!lockCard) return;
+      lockCard.classList.remove("shake");
+      void lockCard.offsetWidth;
+      lockCard.classList.add("shake");
+    }
 
-    function animate() {
-      ctx.clearRect(0, 0, can
+    function handlePinSubmit(event) {
+      if (event) event.preventDefault();
+
+      const pinInput = document.getElementById("pinInput");
+      const errorMsg = document.getElementById("errorMsg");
+      const attemptsInfo = document.getElementById("attemptsInfo");
+      const pinForm = document.getElementById("pinForm");
+      const failBox = document.getElementById("failBox");
+      const lovePopup = document.getElementById("lovePopup");
+      const popupTitle = document.getElementById("popupTitle");
+      const popupText = document.getElementById("popupText");
+
+      const val = (pinInput ? pinInput.value : "").replace(/\D/g, "").slice(0, 4);
+      if (pinInput) pinInput.value = val;
+
+      if (val.length !== 4) {
+        if (errorMsg) errorMsg.textContent = "4 digit no password to nakh, Bhavu! 😉";
+        shakeCard();
+        return false;
+      }
+
+      if (val === SECRET_PIN) {
+        startMusic();
+
+        if (attemptsLeft === MAX_ATTEMPTS) {
+          if (popupTitle) popupTitle.textContent = "1st Try Ma J Pass! 💖";
+          if (popupText) {
+            popupText.textContent =
+              "Aww mari Valudi! Ek j try ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! Love youuu Diku! ❤️";
+          }
+        } else {
+          if (popupTitle) popupTitle.textContent = "Finally Yaad Aavi Gayu! 🥰";
+          if (popupText) {
+            popupText.textContent =
+              "Chalo barobar password nakhine pass to thai gai! Chal have andar aav, tari surprise wait kare chhe ❤️";
+          }
+        }
+
+        if (lovePopup) lovePopup.classList.add("show");
+        if (typeof window.spawnBurstSafe === "function") window.spawnBurstSafe();
+      } else {
+        attemptsLeft--;
+        if (pinInput) pinInput.value = "";
+        shakeCard();
+
+        if (attemptsLeft > 0) {
+          if (errorMsg) errorMsg.textContent = "Wrong password! Zara dil thi yaad kar 🥺";
+          if (attemptsInfo) attemptsInfo.textContent = `Attempts left: ${attemptsLeft} / ${MAX_ATTEMPTS}`;
+        } else {
+          if (pinForm) pinForm.style.display = "none";
+          const sub = document.getElementById("lockSubtitle");
+          if (sub) sub.textContent = "Game Over!";
+          if (failBox) failBox.classList.add("show");
+        }
+      }
+      return false;
+    }
+
+    function resetLock() {
+      attemptsLeft = MAX_ATTEMPTS;
+      const pinInput = document.getElementById("pinInput");
+      const errorMsg = document.getElementById("errorMsg");
+      const attemptsInfo = document.getElementById("attemptsInfo");
+      const sub = document.getElementById("lockSubtitle");
+      const failBox = document.getElementById("failBox");
+      const pinForm = document.getElementById("pinForm");
+
+      if (pinInput) pinInput.value = "";
+      if (errorMsg) errorMsg.textContent = "";
+      if (attemptsInfo) attemptsInfo.textContent = `Attempts left: ${attemptsLeft} / ${MAX_ATTEMPTS}`;
+      if (sub) sub.textContent = "Mari Bhavu, andar aava mate aapdo 4-digit secret password nakh…";
+      if (failBox) failBox.classList.remove("show");
+      if (pinForm) pinForm.style.display = "block";
+    }
+
+    function enterWebsite() {
+      const lovePopup = document.getElementById("lovePopup");
+      const lockScreen = document.getElementById("lockScreen");
+      const musicBtn = document.getElementById("musicBtn");
+
+      if (lovePopup) lovePopup.classList.remove("show");
+      if (lockScreen) lockScreen.classList.add("hidden");
+      document.body.classList.remove("locked");
+      if (musicBtn) musicBtn.classList.add("show");
+      startMusic();
+
+      document.querySelectorAll("video").forEach((vid) => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
+    }
+
+    function toggleLetter() {
+      const letter = document.getElementById("loveLetter");
+      if (letter) letter.classList.toggle("open");
+    }
+
+    (function initEffects() {
+      try {
+        const canvas = document.getElementById("fireworksCanvas");
+        const ctx = canvas ? canvas.getContext("2d") : null;
+        let particles = [];
+
+        function resize() {
+          if (!canvas) return;
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        function spawnBurst(x, y) {
+          if (!ctx) return;
+          const colors = ["#ff7aa2", "#ffd180", "#ffe3ec", "#c792ea", "#80cbc4"];
+          for (let i = 0; i < 36; i++) {
+            const angle = (Math.PI * 2 * i) / 36;
+            const speed = 1.5 + Math.random() * 3.8;
+            particles.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              size: 2 + Math.random() * 2.5
+            });
+          }
+        }
+
+        window.spawnBurstSafe = function () {
+          if (canvas) spawnBurst(canvas.width / 2, canvas.height / 3);
+        };
+
+        setInterval(() => {
+          if (canvas) spawnBurst(Math.random() * canvas.width, Math.random() * canvas.height * 0.55);
+        }, 1100);
+
+        function animate() {
+          if (ctx && canvas) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter((p) => p.alpha > 0.02);
+            for (const p of particles) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.04;
+              p.alpha *= 0.965;
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+
+        document.querySelectorAll("video").forEach((vid) => {
+          vid.muted = true;
+          vid.play().catch(() => {});
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+        const heartsWrap = document.getElementById("floatingHearts");
+        if (heartsWrap) {
+          const heartSymbols = ["♥", "♡", "💕", "✨"];
+          for (let i = 0; i < 14; i++) {
+            const span = document.createElement("span");
+            span.className = "heart-float";
+            span.textContent = heartSymbols[i % heartSymbols.length];
+            span.style.left = Math.random() * 100 + "%";
+            span.style.fontSize = (14 + Math.random() * 16) + "px";
+            span.style.animationDuration = (9 + Math.random() * 9) + "s";
+            span.style.animationDelay = (Math.random() * 8) + "s";
+            heartsWrap.appendChild(span);
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
