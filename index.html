@@ -23,11 +23,196 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #281036 0%, var(--bg-dark) 70%);
+      background: radial-gradient(circle at top, #2d113d 0%, var(--bg-dark) 72%);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.7;
       overflow-x: hidden;
       min-height: 100vh;
+    }
+
+    /* Lock body scrolling while locked */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Romantic Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #3b1348 0%, #0d0513 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-glow);
+      border-radius: 26px;
+      padding: 32px 24px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lock-icon {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .lock-card h2 {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .pin-input {
+      width: 190px;
+      text-align: center;
+      font-size: 1.9rem;
+      letter-spacing: 0.5rem;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-glow);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--gold);
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .pin-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 14px rgba(255, 122, 162, 0.45);
+    }
+
+    .unlock-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #ff7aa2, #ffb38a);
+      color: #19081c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 122, 162, 0.35);
+      transition: transform 0.16s ease;
+    }
+
+    .unlock-btn:hover { transform: scale(1.03); }
+
+    .attempts-info {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      color: #ff8aa8;
+      font-size: 0.92rem;
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .fail-box {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .fail-box.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .fail-box h3 {
+      color: #ff7aa2;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    /* Love Success Popup */
+    .love-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(10, 4, 15, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .love-popup.show {
+      display: flex;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(155deg, rgba(255, 122, 162, 0.25), rgba(30, 12, 42, 0.95));
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(255, 122, 162, 0.35);
+    }
+
+    .popup-card .big-heart {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    .popup-card h2 {
+      color: var(--gold);
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .popup-card p {
+      color: var(--text-main);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
     }
 
     #fireworksCanvas {
@@ -39,15 +224,48 @@
       z-index: 0;
     }
 
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 122, 162, 0.45);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
     .container {
       position: relative;
       z-index: 1;
       max-width: 980px;
       margin: 0 auto;
-      padding: 32px 18px 64px;
+      padding: 32px 18px 68px;
     }
 
-    /* Hero */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .hero {
       text-align: center;
       padding: 36px 16px 48px;
@@ -76,7 +294,7 @@
       color: var(--text-muted);
       max-width: 640px;
       margin: 0 auto 28px;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
 
     .cover-wrap {
@@ -104,13 +322,12 @@
       color: var(--gold);
     }
 
-    /* Sections */
     section {
       margin-top: 44px;
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 24px;
-      padding: 26px 20px;
+      padding: 28px 20px;
       backdrop-filter: blur(10px);
     }
 
@@ -128,27 +345,25 @@
       margin-bottom: 24px;
     }
 
-    /* Timeline */
-    .timeline {
+    .timeline, .reasons-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
 
-    .tl-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 182, 193, 0.2);
+    .tl-card, .reason-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 182, 193, 0.22);
       border-radius: 18px;
-      padding: 16px;
+      padding: 18px;
     }
 
-    .tl-card h3 {
+    .tl-card h3, .reason-card h3 {
       color: var(--rose);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       margin-bottom: 6px;
     }
 
-    /* Gallery (Photos + Autoplay Silent Videos) */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -181,7 +396,6 @@
       color: var(--text-main);
     }
 
-    /* Promises */
     .promises {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -201,25 +415,61 @@
       transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .promise-item:hover {
-      transform: translateY(-2px);
-    }
-
+    .promise-item:hover { transform: translateY(-2px); }
     .promise-item.done {
-      background: rgba(255, 209, 128, 0.18);
+      background: rgba(255, 209, 128, 0.2);
       border-color: var(--gold);
     }
 
-    /* Love Letter */
-    .letter {
+    .letter-box {
       max-width: 720px;
       margin: 0 auto;
-      font-size: 1.04rem;
-      color: var(--text-main);
+      text-align: center;
     }
 
-    .letter p + p {
-      margin-top: 12px;
+    .open-btn {
+      background: linear-gradient(135deg, #ff7aa2, #ffb38a);
+      color: #19081c;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 122, 162, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .open-btn:hover { transform: scale(1.04); }
+
+    .letter {
+      display: none;
+      text-align: left;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 209, 128, 0.3);
+      font-size: 1.05rem;
+    }
+
+    .letter.open { display: block; animation: fadeIn 0.6s ease; }
+    .letter p + p { margin-top: 12px; }
+
+    .toast-box {
+      margin-top: 38px;
+      text-align: center;
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 122, 162, 0.18), rgba(255, 209, 128, 0.14));
+      border: 1px solid var(--border-glow);
+    }
+
+    .toast-box h3 { color: var(--gold); font-size: 1.4rem; margin-bottom: 8px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     footer {
@@ -230,187 +480,226 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+  <!-- Romantic 4-Digit Password Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">💖🔐</div>
+      <h2>Secret Love Lock</h2>
+      <p id="lockSubtitle">Mari Bhavu, andar aava mate aapdo 4-digit secret password nakh…</p>
+
+      <div id="pinForm">
+        <input
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          class="pin-input"
+          id="pinInput"
+          placeholder="••••"
+          autocomplete="off"
+        />
+        <button class="unlock-btn" onclick="checkPin()">Unlock My Heart 💌</button>
+        <div class="error-msg" id="errorMsg"></div>
+        <div class="attempts-info" id="attemptsInfo">Attempts left: 3 / 3</div>
+      </div>
+
+      <div class="fail-box" id="failBox">
+        <h3>Proved! 😤💔</h3>
+        <p>
+          3 chance aapya to pan password na aavdyo… aaj prove thai gayu ke
+          <strong>tu mane love nathi karti, Bhavu!</strong> 😭
+        </p>
+        <button class="unlock-btn" onclick="resetLock()">Chal Ek Fari Chance Aapu 🙄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Romantic Love Popup -->
+  <div class="love-popup" id="lovePopup">
+    <div class="popup-card">
+      <div class="big-heart">❤️🥰</div>
+      <h2 id="popupTitle">1st Try Ma J Pass!</h2>
+      <p id="popupText">
+        Aww mari Valudi! Ek j jhatka ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! 💖
+      </p>
+      <button class="unlock-btn" onclick="enterWebsite()">Chal Andar Aav, Bhavu ✨</button>
+    </div>
+  </div>
+
   <canvas id="fireworksCanvas"></canvas>
+  <div class="floating-hearts" id="floatingHearts"></div>
 
   <main class="container">
-    <header class="hero">
+    <header class="hero reveal">
       <div class="badge">12:00 AM • Welcome 2027</div>
-      <h1>Happy New Year 2027, Bhavu!</h1>
+      <h1>Happy New Year 2027, Bhavuu!</h1>
       <p>
-        2026 ni best moment tu hati, ane 2027 no sabse mota promise hu chhu—hamesha sathe,
-        mari Bhavu, Valudi ane Diku.
+        Sauthi Pela farithi.. Happy new year mari vali bhavuuu , 
+        2026 puru thyu.. 2026 Aapda mate kaik to special htuu ,
+        chal hve jaldii niche scroll aagal pan joo...💗   
       </p>
 
       <div class="cover-wrap">
-        <img src="1000236204.jpg" alt="Bhavu and me cover photo" />
-        <div class="cover-caption">Cover Frame • 2026 ni sabse sweet yaad ❤️</div>
+        <img src="image4.jpeg" alt="Bhavu and me cover photo" />
+        <div class="cover-caption"> Tumhara chehra chand sa hai aur ankhen jaise koi noor .!!<br/>
+          Tumhari tareef hum kya hi kare , tumhare aage to fika hai kohinoor.!!!❤️</div>
       </div>
     </header>
 
-    <section>
-      <h2 class="section-title">2026 Aapda Mate Kevu Rahyu?</h2>
-      <p class="section-sub">Naana jaghda, mota hasya, ane badha thi vadhu taro sath</p>
+    <section class="reveal">
+      <h2 class="section-title">remember to 2026....</h2>
+      <p class="section-sub">2026 maa to aapdee bvv utar chadavv aaya pnn bey ae sachvii to lidhu j finally..</p>
       <div class="timeline">
         <div class="tl-card">
           <h3>Best Moment</h3>
-          <p>Tari sathe spend karelo har ek minute—jyare tu nakhra kare ane pachhi smile aape.</p>
+          <p>aapdi all over 2026 ni sauthi vadhare best moment to aapde first var malyaa ae j gani sakayy..
+          date too yadd j hse tamne pnn chalo joi lyo pachhi mne kejo message maa..</p>
         </div>
         <div class="tl-card">
-          <h3>Tofani Masti</h3>
-          <p>Valudi ane Diku bani ne tari badhi harkato e aakha varsh ne special banavyu.</p>
+          <h3>Kaik Special</h3>
+          <p>2026 maa j marii valudii , marii dikuu dil ma aavi , jyare me first var joya tyare j mnee bvv
+          gmii gya taa pnn keva ni himmat noti , je atyreee kvv chhu <b>I LOVE YOU SO MUCH VALUDII 🌹</b></p>
         </div>
         <div class="tl-card">
-          <h3>2027 Plans</h3>
-          <p>Nava trips, mast photos, sapna pura karva ane darek situation ma ekbija no hath.</p>
+          <h3>Future Plan</h3>
+          <p>Jem Dikudaa sathe hta , aem j hamesha sathe resu , kai pn problem aave life ma sathe mali ne handle kari lesuu
+          , tuu khali yar mara mate aek maru attachment nathi.. tuu j habit chhu , tuu j maru comfort chhu and tuu j mari life chhu </p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Mari Nakhrali &amp; Tofani Bhavu na Vakhan</h2>
-      <p class="section-sub">Live photos &amp; silent reels—continuous chalata rehse</p>
-
+    <section class="reveal">
+      <h2 class="section-title">Mari Nakhrali &amp; Vahalii Bhavuu</h2>
       <div class="gallery-grid">
-        <div class="media-card">
-          <img src="1000236209.jpg" alt="Memory 1" />
-          <div class="media-caption">Cute cheek-squeeze moments 💕</div>
+         <div class="media-card">
+          <video src="vid2.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Nakhra to aamare khute j naii 🤣</div>
         </div>
-
         <div class="media-card">
-          <img src="1000236210.jpg" alt="Memory 2" />
-          <div class="media-caption">Tofani Diku sathe best vibe ✨</div>
+          <img src="image3.jpeg" alt="Memory 1" />
+          <div class="media-caption">Gal to gyaa aaj maraa 100% </div>
         </div>
-
-        <div class="media-card">
-          <img src="1000236203.jpg" alt="Memory 3" />
-          <div class="media-caption">Mari sundar Bhavu 🌿</div>
+         <div class="media-card">
+          <video src="vid4.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">ayy hyyy meriii bhavuu 👸🏻</div>
         </div>
-
         <div class="media-card">
-          <video src="1000236208.mp4" autoplay muted loop playsinline></video>
-          <div class="media-caption">Reel 1 • Nakhrali smile</div>
+          <img src="image1.jpeg" alt="Memory 2" />
+          <div class="media-caption">ohh hoo gal par maruu namee 🫠</div>
         </div>
-
-        <div class="media-card">
-          <video src="1000236299.mp4" autoplay muted loop playsinline></video>
-          <div class="media-caption">Reel 2 • Pure masti</div>
+         <div class="media-card">
+          <video src="vid3.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">modha to aeva innocent banavsee ne</div>
         </div>
-
         <div class="media-card">
-          <video src="1000236301.mp4" autoplay muted loop playsinline></video>
-          <div class="media-caption">Reel 3 • Dil khush kari de</div>
+          <img src="image2.jpeg" alt="Memory 3" />
+          <div class="media-caption">hve pachhu aene khotu lagi gyu</div>
         </div>
-
         <div class="media-card">
-          <video src="1000236298.mp4" autoplay muted loop playsinline></video>
-          <div class="media-caption">Reel 4 • Unforgettable vibe</div>
+          <video src="vid5.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">jaaduuuu 👽</div>
         </div>
-
         <div class="media-card">
-          <video src="1000236294.mp4" autoplay muted loop playsinline></video>
-          <div class="media-caption">Reel 5 • Forever favorite</div>
+          <video src="vid1.mp4" autoplay muted loop playsinline></video>
+          <div class="media-caption">Mariii cutudiii 🫶🏻❣️</div>
         </div>
       </div>
     </section>
-
-    <section>
+    
+    <section class="reveal">
       <h2 class="section-title">2027 Na Promises</h2>
-      <p class="section-sub">Tap kari ne darek promise lock kar</p>
+      <p class="section-sub">click karis ne aeni par aetle promise aapyu thse</p>
       <div class="promises">
         <div class="promise-item" onclick="this.classList.toggle('done')">
-          <span>💖</span><span>Game te thay, hamesha sathe rehsu</span>
+          <span>💖</span><span>Gamey thay, hamesha sathe resuu</span>
         </div>
         <div class="promise-item" onclick="this.classList.toggle('done')">
-          <span>✈️</span><span>2027 ma nava places par ફરવા જશું</span>
+          <span>✈️</span><span>nava varshh ma farvaa jasuu sathee</span>
         </div>
         <div class="promise-item" onclick="this.classList.toggle('done')">
-          <span>🤝</span><span>Gussa thashe to pan vaat bandh nahi kariye</span>
+          <span>🤝</span><span>gusse thya hoy to vadhre imp aapde aekbija ne j mansuu , kyarey sej pn ego nai lavi</span>
         </div>
         <div class="promise-item" onclick="this.classList.toggle('done')">
-          <span>🌟</span><span>Ekbija na dreams ma full support</span>
+          <span>🌟</span><span>Ekbija na dreams pura karva ma full support karsuu</span>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Dil Thi Ek Note</h2>
-      <div class="letter">
-        <p>Happy New Year 2027, mari Bhavu!</p>
-        <p>
-          2026 ma je pan thayu hoy, pan tu mari sathe hati e j mari sabse moti khushi chhe.
-          2027 ma bas aavu j prem, aavi j masti ane aapdo aa hath hamesha sathe rahe.
-        </p>
-        <p>Love you so much, mari Valudi ane Diku! ❤️</p>
+    <section class="reveal">
+      <h2 class="section-title">dil thi aek sayrii tara mate</h2>
+      <div class="letter-box">
+        <button class="open-btn" onclick="toggleLetter()">click💌</button>
+        <div class="letter" id="loveLetter">
+          <p>Happy New Year 2027, mari Bhavu!</p><br/>
+          <p>
+            Arzz kiya hai...<br/><br/>
+            Mat muskurao itna ki<br/>
+            Phoolon ko khabar lag jaaye,<br/>
+            Hum kare aapki tareef Aur<br/>
+            aapko nazar lag jaaye, 🌸🌿🕊️<br/><br/>
+            Khuda kare bahut lambi Ho<br/>
+            aapki zindagi,<br/>
+            Aur us par bhi humaari Umar lag jaaye..!! ❤️
+          </p>
+          <br/><p>Love you so much, mari Valudii!❤️</p>
+        </div>
       </div>
     </section>
+
+    <div class="toast-box reveal">
+      <h3>Cheers to 2027 — Only Us 🥂✨</h3>
+      <p>2027 nu peluu wish and sauthi bestt wish tara mate dikudaa 🤗</p>
+    </div>
 
     <footer>
-      Made with ❣️ specially for mariiii valiii-valiii and dayiii-dayiii VALUDIIII
+      <b>I Love youuu Marii Valudiii ❤️🌹</b>
     </footer>
   </main>
 
   <script>
-    // Ensure all videos attempt autoplay silently
-    document.querySelectorAll("video").forEach((vid) => {
-      vid.muted = true;
-      vid.play().catch(() => {});
+    // Password Lock Logic
+    const SECRET_PIN = "0429";
+    const MAX_ATTEMPTS = 3;
+    let attemptsLeft = MAX_ATTEMPTS;
+
+    const pinInput = document.getElementById("pinInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const attemptsInfo = document.getElementById("attemptsInfo");
+    const lockCard = document.getElementById("lockCard");
+    const pinForm = document.getElementById("pinForm");
+    const failBox = document.getElementById("failBox");
+    const lovePopup = document.getElementById("lovePopup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupText = document.getElementById("popupText");
+
+    pinInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkPin();
     });
 
-    // Lightweight fireworks
-    const canvas = document.getElementById("fireworksCanvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    function spawnBurst(x, y) {
-      const colors = ["#ff7aa2", "#ffd180", "#ffe3ec", "#c792ea", "#80cbc4"];
-      for (let i = 0; i < 36; i++) {
-        const angle = (Math.PI * 2 * i) / 36;
-        const speed = 1.5 + Math.random() * 3.8;
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          alpha: 1,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          size: 2 + Math.random() * 2.5
-        });
+    function checkPin() {
+      const val = pinInput.value.trim();
+      if (val.length !== 4) {
+        errorMsg.textContent = "4 digit no password to nakh, Bhavu! 😉";
+        shakeCard();
+        return;
       }
-    }
 
-    setInterval(() => {
-      spawnBurst(
-        Math.random() * canvas.width,
-        Math.random() * canvas.height * 0.55
-      );
-    }, 1100);
+      if (val === SECRET_PIN) {
+        if (attemptsLeft === MAX_ATTEMPTS) {
+          popupTitle.textContent = "1st Try Ma J Pass! 💖";
+          popupText.textContent =
+            "Aww mari Valudi! Ek j try ma password kholi didho — prove thai gayu ke tu mane sachu ma bov j love kare chhe! Love youuu Diku! ❤️";
+        } else {
+          popupTitle.textContent = "Finally Yaad Aavi Gayu! 🥰";
+          popupText.textContent =
+            "Chalo barobar password nakhine pass to thai gai! Chal have andar aav, tari surprise wait kare chhe ❤️";
+        }
+        lovePopup.classList.add("show");
+        spawnBurst(canvas.width / 2, canvas.height / 3);
+      } else {
+        attemptsLeft--;
+        pinInput.value = "";
+        shakeCard();
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.alpha > 0.02);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.04;
-        p.alpha *= 0.965;
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
-</body>
-</html>
+        if (attemptsLeft > 0) {
